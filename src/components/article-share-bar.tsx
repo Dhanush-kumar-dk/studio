@@ -106,7 +106,7 @@ export default function ArticleShareBar({
   return (
     <div className="my-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/30 p-3.5 text-sm backdrop-blur-sm">
       <div className="flex items-center gap-2 text-muted-foreground font-medium text-xs sm:text-sm">
-        <Share2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <Share2 className="h-4 w-4 text-orange-600 dark:text-orange-400" />
         <span>Share & Cite:</span>
       </div>
 
@@ -152,7 +152,7 @@ export default function ArticleShareBar({
           asChild
           variant="outline"
           size="sm"
-          className="h-8 gap-1.5 px-2.5 text-xs hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400"
+          className="h-8 gap-1.5 px-2.5 text-xs hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400"
         >
           <a
             href={`https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`}
@@ -160,7 +160,7 @@ export default function ArticleShareBar({
             rel="noopener noreferrer"
             title="Share via WhatsApp"
           >
-            <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <WhatsAppIcon className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
             <span className="hidden sm:inline">WhatsApp</span>
           </a>
         </Button>
@@ -172,7 +172,7 @@ export default function ArticleShareBar({
           onClick={handleCopyLink}
           className="h-8 gap-1.5 px-2.5 text-xs hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <LinkIcon className="h-3.5 w-3.5" />}
+          {copied ? <Check className="h-3.5 w-3.5 text-orange-600" /> : <LinkIcon className="h-3.5 w-3.5" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </Button>
 
@@ -182,7 +182,7 @@ export default function ArticleShareBar({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 gap-1.5 px-2.5 text-xs bg-background/50 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400"
+              className="h-8 gap-1.5 px-2.5 text-xs bg-background/50 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400"
             >
               <Quote className="h-3.5 w-3.5" />
               <span>Cite</span>
@@ -191,7 +191,7 @@ export default function ArticleShareBar({
           <DialogContent className="sm:max-w-lg">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                <BookOpen className="h-5 w-5 text-orange-600 dark:text-orange-400" />
                 <span>Cite this Article</span>
               </DialogTitle>
               <DialogDescription>
@@ -207,7 +207,7 @@ export default function ArticleShareBar({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-xs text-emerald-600 dark:text-emerald-400"
+                    className="h-6 text-xs text-orange-600 dark:text-orange-400"
                     onClick={() => copyCitation(apaCitation, 'APA')}
                   >
                     {citationCopied === 'APA' ? 'Copied!' : 'Copy APA'}
@@ -225,7 +225,7 @@ export default function ArticleShareBar({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-xs text-emerald-600 dark:text-emerald-400"
+                    className="h-6 text-xs text-orange-600 dark:text-orange-400"
                     onClick={() => copyCitation(bibtexCitation, 'BibTeX')}
                   >
                     {citationCopied === 'BibTeX' ? 'Copied!' : 'Copy BibTeX'}

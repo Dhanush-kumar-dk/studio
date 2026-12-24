@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getArticleBySlug, getArticles } from '@/app/actions';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import StoryImage from '@/components/story-image';
 import { Calendar, Pencil } from 'lucide-react';
 import DeleteArticleButton from '@/components/delete-article-button';
 import Link from 'next/link';
@@ -168,7 +168,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           <div className="relative mb-10 h-60 sm:h-96 md:h-[460px] w-full overflow-hidden rounded-2xl border border-border/60 bg-muted shadow-sm">
-            <Image
+            <StoryImage
               src={article.imageUrl}
               alt={article.title}
               fill
@@ -192,3 +192,5 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     </>
   );
 }
+
+export const revalidate = 300;

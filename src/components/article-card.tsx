@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import StoryImage from './story-image';
 import type { Article } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Calendar, User } from 'lucide-react';
 
 type ArticleCardProps = {
@@ -12,7 +11,7 @@ type ArticleCardProps = {
 export default function ArticleCard({ article }: ArticleCardProps) {
   const formattedDate = article.publishedAt
     ? new Date(article.publishedAt).toLocaleDateString('en-US', {
-        month: 'short',
+        timeZone: 'UTC', month: 'short',
         day: 'numeric',
         year: 'numeric',
       })
@@ -20,10 +19,10 @@ export default function ArticleCard({ article }: ArticleCardProps) {
 
   return (
     <Link href={`/articles/${article.slug}`} className="group block h-full">
-      <Card className="flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-xl dark:hover:border-orange-500/30">
+      <Card className="flex h-full flex-col overflow-hidden rounded-lg border border-border/60 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-md dark:hover:border-orange-500/30">
         <CardHeader className="p-0">
-          <div className="relative h-48 w-full overflow-hidden bg-muted">
-            <Image
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+            <StoryImage
               src={article.imageUrl}
               alt={article.title}
               fill

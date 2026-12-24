@@ -4,7 +4,6 @@ import { createArticle as createArticleAction, updateArticle as updateArticleAct
 import type { Article, User, UserRole } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 import { createClient, createPublicClient, createAdminClient } from '@/lib/supabase/server';
-import { v4 as uuidv4 } from 'uuid';
 import { articles as sampleArticles } from '@/lib/data';
 
 // Helper function to generate clean, SEO-friendly URL slugs
@@ -60,7 +59,7 @@ export async function getArticles(): Promise<(Article & { _id: string })[]> {
 
   // Fallback to sample data
   return sampleArticles
-    .map(article => ({ ...article, _id: uuidv4(), id: uuidv4() }))
+    .map(article => ({ ...article, _id: 'sample-' + article.slug, id: 'sample-' + article.slug }))
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }
 

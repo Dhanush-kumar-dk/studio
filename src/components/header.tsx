@@ -50,20 +50,18 @@ function HeaderContent() {
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const searchQuery = formData.get('search') as string;
+    const searchQuery = String(formData.get('search') ?? '').trim();
 
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(pathname === '/' ? searchParams : undefined);
     if (searchQuery) {
       params.set('search', searchQuery);
     } else {
       params.delete('search');
     }
 
-    if (pathname !== '/') {
-      router.push(`/?${params.toString()}`);
-    } else {
-      router.replace(`?${params.toString()}`);
-    }
+    const destination = params.size ? '/?' + params.toString() : '/';
+    if (pathname === '/') router.replace(destination);
+    else router.push(destination);
     setIsSearchOpen(false);
   };
 
@@ -79,35 +77,34 @@ function HeaderContent() {
             className="h-8 w-8 rounded-md object-contain shrink-0"
             priority
           />
-          <div className="flex items-center gap-1.5">
-            <span className="font-headline text-lg sm:text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+          <div className="hidden sm:flex items-center gap-1.5">
+            <span className="font-headline text-lg sm:text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-orange-600 dark:group-hover:text-orange-400">
               Debt & Dominion
             </span>
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-          <Link href="/" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+        <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+          <Link href="/" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             Latest
           </Link>
-          <Link href="/?category=Technology" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/?category=Technology" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             Tech & AI
           </Link>
-          <Link href="/?category=Politics" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/?category=Politics" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             Politics
           </Link>
-          <Link href="/?category=World" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/?category=World" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             World Affairs
           </Link>
-          <Link href="/about" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/about" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             About
           </Link>
-          <Link href="/#products" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/#products" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             Products
           </Link>
-          <Link href="/newsletter" className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/newsletter" className="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
             Newsletter
           </Link>
         </nav>
@@ -126,9 +123,9 @@ function HeaderContent() {
                 <div className="relative">
                   <Input
                     type="search"
-                    name="search"
+                    name="search" aria-label="Search articles"
                     placeholder="Search articles & topics..."
-                    className="pl-9 text-sm focus-visible:ring-emerald-500"
+                    className="pl-9 text-sm focus-visible:ring-orange-500"
                     defaultValue={defaultSearch}
                     autoFocus
                   />
@@ -144,8 +141,8 @@ function HeaderContent() {
 
           {/* Create Post Action for Admin, Editor, Author */}
           {(currentUser?.role === 'Admin' || currentUser?.role === 'Editor' || currentUser?.role === 'Author') && (
-            <Button asChild size="sm" className="bg-emerald-600 font-medium text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
-              <Link href="/create-post" className="flex items-center gap-1.5">
+            <Button asChild size="sm" className="bg-orange-600 font-medium text-white hover:bg-orange-700 dark:bg-orange-500 dark:text-slate-950 dark:hover:bg-orange-400">
+              <Link aria-label="Create post" href="/create-post" className="flex items-center gap-1.5">
                 <PlusCircle className="h-4 w-4" />
                 <span className="hidden sm:inline">Create Post</span>
               </Link>
@@ -161,7 +158,7 @@ function HeaderContent() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9 text-muted-foreground hover:text-foreground lg:hidden"
+                className="h-9 w-9 text-muted-foreground hover:text-foreground xl:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />
@@ -184,7 +181,7 @@ function HeaderContent() {
                 <Link
                   href="/"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                 >
                   Latest Stories
                 </Link>
@@ -222,21 +219,21 @@ function HeaderContent() {
                 <Link
                   href="/about"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                 >
                   About Publication
                 </Link>
                 <Link
                   href="/#products"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                 >
                   Research Products
                 </Link>
                 <Link
                   href="/newsletter"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  className="transition-colors hover:text-orange-600 dark:hover:text-orange-400"
                 >
                   Newsletter
                 </Link>

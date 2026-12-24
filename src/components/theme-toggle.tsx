@@ -51,7 +51,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={handleToggle}
-      className={`relative h-9 w-9 rounded-lg border border-border/40 bg-background/60 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:shadow-[0_0_12px_rgba(16,185,129,0.15)] active:scale-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500/50 ${
+      className={`relative h-9 w-9 rounded-lg border border-border/40 bg-background/60 backdrop-blur-sm transition-all duration-300 hover:border-orange-500/40 hover:bg-orange-500/10 hover:shadow-[0_0_12px_rgba(16,185,129,0.15)] active:scale-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-500/50 ${
         isClicking ? "scale-90" : "hover:scale-105"
       }`}
       aria-label="Toggle theme"
@@ -69,7 +69,7 @@ export function ThemeToggle() {
           }`}
         />
         <Moon
-          className={`h-[1.15rem] w-[1.15rem] text-emerald-400 transition-all duration-500 ease-spring ${
+          className={`h-[1.15rem] w-[1.15rem] text-orange-400 transition-all duration-500 ease-spring ${
             isDark
               ? "scale-100 rotate-0 opacity-100 drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]"
               : "scale-0 -rotate-90 opacity-0 absolute pointer-events-none"

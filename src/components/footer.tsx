@@ -21,7 +21,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2">
               <Logo />
               <span className="font-headline text-xl font-bold tracking-tight text-foreground">Debt & Dominion</span>
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-full bg-orange-500" />
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground max-w-sm">
               Navigating the complex worlds of global finance, tech, and geopolitics with uncompromised clarity and strategic insight.
@@ -32,32 +32,32 @@ export default function Footer() {
             <h3 className="font-headline text-sm font-bold uppercase tracking-wider text-foreground">Navigation</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Latest Stories
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/about" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   About Publication
                 </Link>
               </li>
               <li>
-                <Link href="/#products" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/#products" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Research Products
                 </Link>
               </li>
               <li>
-                <Link href="/newsletter" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/newsletter" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Newsletter Briefing
                 </Link>
               </li>
               <li>
-                <Link href="/about#standards" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/about#standards" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Editorial Standards
                 </Link>
               </li>
               <li>
-                <Link href="/#team" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/#team" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Our Team & Authors
                 </Link>
               </li>
@@ -68,22 +68,22 @@ export default function Footer() {
             <h3 className="font-headline text-sm font-bold uppercase tracking-wider text-foreground">Categories</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/?category=Technology" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/?category=Technology" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Technology & AI
                 </Link>
               </li>
               <li>
-                <Link href="/?category=Politics" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/?category=Politics" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Politics & Policy
                 </Link>
               </li>
               <li>
-                <Link href="/?category=Sports" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/?category=Sports" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   Sports & Analytics
                 </Link>
               </li>
               <li>
-                <Link href="/?category=World" className="text-muted-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400">
+                <Link href="/?category=World" className="text-muted-foreground transition-colors hover:text-orange-600 dark:hover:text-orange-400">
                   World Affairs
                 </Link>
               </li>
@@ -155,7 +155,7 @@ export default function Footer() {
                     <strong>Cookies:</strong> Essential session cookies are used to authenticate authors and editors. You can control cookie preferences in your browser settings.
                   </p>
                   <p>
-                    <strong>Contact:</strong> For privacy inquiries or data requests, contact us at <a href="mailto:debtdominionofficial@gmail.com" className="text-emerald-600 underline">debtdominionofficial@gmail.com</a>.
+                    <strong>Contact:</strong> For privacy inquiries or data requests, contact us at <a href="mailto:debtdominionofficial@gmail.com" className="text-orange-600 underline">debtdominionofficial@gmail.com</a>.
                   </p>
                 </div>
               </DialogContent>
